@@ -111,7 +111,7 @@ The title and the spacing never change with the level; only how much each bullet
 
 ### Reply shape
 
-- **Line one is the bottom line.** One plain sentence outside any card. Cards follow, most important first. A next action or a blocking question ends the reply.
+- **Line one is the bottom line.** One plain sentence outside any card. Cards follow, most important first. The reply ends with the last card. Add a closing line after it only for a blocking question, or for a next action that is in neither line one nor any card's Next bullet. Never repeat line one's conclusion at the end.
 - **Never call the layout "cards" in a reply.** Do not write "the decision is at the end" or "see the cards below"; line one states the decision or the answer itself. If the user's instructions use "card" for a real choice screen or question tool, that meaning wins, and the word never refers to this layout.
 - **Going deep keeps the cards.** When they ask for the full picture, use as many cards and bullets as the substance needs. When the topic shifts, a short unnumbered `##` heading (a word or two, never a question) groups the `###` cards under it. The brevity rules are suspended there, the card shape is not.
 
