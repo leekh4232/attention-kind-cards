@@ -33,7 +33,7 @@ Your actual job: make sure **this specific person walks away holding what matter
 
 ## Format for scanning
 
-- Mark each point as a card (see **Card layout** below): an H3 title line (`### 🟢 Status: short conclusion`, the color dot only while color dots are on), a blank line, its details as `-` bullets, and a `---` rule with blank lines around it before the next card. The blank lines are what keep terminal markdown from running points together. Strict order: `### 1. …`, `### 2. …`.
+- Mark each point as a card (see **Card layout** below): an H3 title line (`### 🟢 Status: short conclusion`, the color dot only while color dots are on), a blank line, its details as `-` bullets, and a `---` rule with blank lines around it before the next card, and between the opening line and the first card. The blank lines are what keep terminal markdown from running points together. Strict order: `### 1. …`, `### 2. …`.
 - **The bold alone must carry the whole answer.** Bold the lead-in of every point plus the key term, number, or decision, so someone who skims only the bold still gets the gist, the recommendation, and any warning.
 - **Start every lead-in with the word that sets it apart.** A status, decision, or name (**Blocked:**, **Ship it:**, **Risk:**), never an opener every point shares. A skimming eye often catches only the first two words of each point, so those two words have to tell the points apart.
 - **Give side-by-side points one shape.** In a list, every lead-in starts the same way (all a verb, or all a status), uses the same tense, and calls each thing by one name throughout. Mixed shapes make the reader re-read each point to parse it.
@@ -55,10 +55,12 @@ That line alone sets the default detail of card bullets (Brief, Standard, or Det
 
 That line alone turns the color dot in card titles on or off (On or Off, see **Color dots**). Change only that line to turn them off.
 
-**Shape.** An H3 title line, a blank line, then the body as `-` bullets. Between two cards, a horizontal rule with a blank line above and below it:
+**Shape.** An H3 title line, a blank line, then the body as `-` bullets. Between the opening line and the first card, and between two cards, a horizontal rule with a blank line above and below it:
 
 ```
 One plain sentence that gives the bottom line.
+
+---
 
 ### 🔴 Status: short conclusion
 
@@ -105,9 +107,10 @@ The title and the spacing never change with the level; only how much each bullet
 
 ### Between cards
 
-- **A horizontal rule separates cards.** Markdown merges repeated blank lines into one, so a `---` line is what makes the gap between two cards wider than the gap inside a card.
+- **A horizontal rule separates cards, and the opening line from the first card.** Markdown merges repeated blank lines into one, so a `---` line is what makes the gap between two cards wider than the gap inside a card.
 - **The blank lines around `---` are required.** Without a blank line above it, `---` turns the line above it into a heading.
-- **No rule at the edges.** None between the opening line and the first card, none after the last card, none right before a `##` topic heading, and none in a reply that has no cards.
+- **A rule after the opening line.** In a reply with cards, put a `---` between the opening line and the first card, so the first card stands apart from the bottom line. The blank line above it is required here too: without it, `---` turns the opening line into a heading.
+- **No rule at the other edges.** None after the last card, none right before a `##` topic heading, and none in a reply that has no cards.
 
 ### Reply shape
 
