@@ -7,7 +7,7 @@
 - 날짜: 2026-12-15
 - Claude Code 2.1.347, 모델 claude-opus-5-5, `claude -p --tools ""`(도구 없이 실행)
 - 저장소 밖 임시 폴더의 `.claude/output-styles/`에 스타일을 두고 `.claude/settings.json`에 `"outputStyle": "Attention-kind-cards"`를 지정함
-- 스타일 파일: 2판 1차 파일. 이 파일과 같은 커밋의 `output-styles/attention-kind-cards.md`에서 21~23번 추가 규칙 문장(머리줄 굵기와 순수 텍스트, 블릿은 짧은 완결 문장, HTML 화면과 같은 구조)이 빠진 상태이며, 이 중간 파일은 커밋하지 않았다
+- 스타일 파일: 2판 1차 파일. 이 파일과 같은 커밋의 `output-styles/attention-kind-cards.md`에서 21~23번 추가 규칙 문장(머리줄 굵기와 순수 텍스트, 블릿은 짧은 완결 문장, HTML 화면과 같은 구조)이 빠진 상태이며, 이 중간 파일은 커밋하지 않았다. 그 뒤 H3 제목, 목록 상세도, HTML 요청 원칙도 넣었으므로 지금 스타일과 다르다
 - 주인의 사용자 지침(`~/.claude/CLAUDE.md`)이 함께 적용된 상태임
 - 답변 속 기술 사실은 검증하지 않았음
 

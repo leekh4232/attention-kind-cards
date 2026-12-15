@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention-kind-cards HTML 카드 예시: 상태 보고, 목록 상세도 3단계</title>
+<!--
+  Attention-kind-cards의 HTML 카드 규칙을 보여 주는 견본이다. 이 스타일의 기본 출력은 언제나 Markdown이며, 이 HTML은 사용자가 HTML 출력을 명시적으로 요청했을 때의 예시다. 같은 상태 보고(시험용 가상 사례)를 목록 상세도 세 단계로 그렸다.
+  주소 끝에 #light 또는 #dark를 붙이면 테마를 고정하고, #measure를 붙이면 본문과 카드 글자의 계산된 크기를 맨 아래에 적는다. 붙이지 않으면 시스템 설정(prefers-color-scheme)을 따른다.
+  아래 "theme reset" 블록은 화면 테마가 목록 모양을 지우는 상황을 일부러 흉내 낸 것이다. 카드 범위 선택자가 그것을 이겨 점이 보여야 한다.
+-->
+<style>
+/* theme reset: 테마가 목록을 지우는 상황을 흉내 냄 */
+ul, li { list-style: none; padding: 0; margin: 0; }
+
+/* 글자 크기를 바꾸는 곳은 이 한 줄뿐이다. 1rem은 브라우저(또는 호스트)의 기본 글자 크기를 따른다.
+   Orca 채팅 화면은 본문 글자 크기를 HTML에 넘겨 주지 않으므로(노출 토큰에 글자 크기 없음) 이 값으로 맞춘다. */
+:root { --akc-font-size: 1rem; }
+
+/* 지역 색. Orca 토큰이 있으면 그것을 쓰고, 없으면 아래 값으로 그린다 */
+:root { --akc-bg:#ffffff; --akc-fg:#1a1a1a; --akc-muted:#555; --akc-card:#f6f6f4; --akc-line:#d0d0cc;
+  --akc-g:#1e7d32; --akc-y:#a86b00; --akc-r:#b3261e; --akc-w:#8a8a8a; }
+@media (prefers-color-scheme: dark) { :root:not(.light) { --akc-bg:#121212; --akc-fg:#ececec; --akc-muted:#b0b0b0; --akc-card:#1e1e1e; --akc-line:#3a3a3a;
+  --akc-g:#6fcf73; --akc-y:#f2c14e; --akc-r:#ff7a70; --akc-w:#a0a0a0; } }
+:root.dark { --akc-bg:#121212; --akc-fg:#ececec; --akc-muted:#b0b0b0; --akc-card:#1e1e1e; --akc-line:#3a3a3a;
+  --akc-g:#6fcf73; --akc-y:#f2c14e; --akc-r:#ff7a70; --akc-w:#a0a0a0; }
+body { margin:0; padding:0; background:var(--background, var(--akc-bg)); color:var(--foreground, var(--akc-fg));
+  font-family: var(--font-sans, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif);
+  font-size: var(--akc-font-size); line-height:1.55; }
+.page-title { font-size:1.15em; margin:0 0 1em; }
+.grid { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap:12px; }
+.level h2 { font-size:1em; margin:0 0 0.5em; }
+.lead { margin:0 0 12px; }
+
+/* 카드: 네 모서리 직각, 카드 사이 12px. 글자는 본문과 같은 크기(1em) */
+.akc-card, .akc-card * { border-radius:0; }
+.akc-card { background:var(--card, var(--akc-card)); color:var(--card-foreground, var(--akc-fg));
+  border:1px solid var(--border, var(--akc-line)); border-left:6px solid var(--akc-w);
+  padding:12px 14px; margin:0 0 12px; font-size:1em; }
+.akc-card.akc-g { border-left-color:var(--akc-g); }
+.akc-card.akc-y { border-left-color:var(--akc-y); }
+.akc-card.akc-r { border-left-color:var(--akc-r); }
+.akc-card.akc-g0 { border-left-color:var(--akc-w); }
+.akc-card h3 { font-size:1em; font-weight:700; margin:0 0 0.5em; }
+/* 목록 점: 카드 범위 선택자로 테마 초기화를 이김. 목록과 강조 문구도 본문과 같은 크기 */
+.akc-card ul { list-style-type:disc; padding-left:1.4em; margin:0; }
+.akc-card li { list-style-type:disc; margin:0 0 0.25em; font-size:1em; }
+.akc-card li strong { font-size:1em; }
+</style>
+<script>
+  if (location.hash.indexOf('dark') >= 0) document.documentElement.classList.add('dark');
+  if (location.hash.indexOf('light') >= 0) document.documentElement.classList.add('light');
+  if (location.hash.indexOf('measure') >= 0) addEventListener('load', function () {
+    var px = function (el) { return getComputedStyle(el).fontSize; };
+    var out = document.createElement('pre'); out.id = 'akc-measure';
+    out.textContent = 'body=' + px(document.body) + ' lead=' + px(document.querySelector('.lead')) +
+      ' card-li=' + px(document.querySelector('.akc-card li')) + ' card-strong=' + px(document.querySelector('.akc-card li strong')) +
+      ' card-h3=' + px(document.querySelector('.akc-card h3'));
+    document.body.appendChild(out);
+  });
+</script>
+</head>
+<body>
+<h1 class="page-title">상태 보고 카드, 목록 상세도 3단계</h1>
+<div class="grid"><div class="level"><h2>간단히 (Brief)</h2><p class="lead">리팩터링과 스테이징 배포는 끝났고, 운영 배포 전에 100만 원 이상 결제의 응답 지연을 받아들일지 정하셔야 합니다.</p><section class="akc-card akc-r"><h3>완료: 결제 모듈 리팩터링, 시험 2건 실패</h3><ul><li>단위 시험 214개 중 212개가 통과했습니다.</li><li><strong>다음:</strong> 모의 객체만 고치면 됩니다.</li></ul></section><section class="akc-card akc-r"><h3>완료: 스테이징 배포, 고액 결제 지연</h3><ul><li>오늘 14시에 배포했습니다.</li><li><strong>위험:</strong> 100만 원 이상 결제의 평균 응답 시간이 1.8초에서 4.2초로 늘었습니다.</li></ul></section><section class="akc-card akc-r"><h3>막힘: 운영 배포, 지연 결정 대기</h3><ul><li>18시 이후 배포 금지까지 2시간 남았습니다.</li><li><strong>위험:</strong> 지금 배포하면 4.2초 지연이 운영에도 들어갑니다.</li><li><strong>다음:</strong> 18시 전에 지연을 받아들일지 정해 주세요.</li></ul></section><section class="akc-card akc-g0"><h3>남음: 문서 갱신, 약 30분</h3><ul><li>아직 시작하지 않았습니다.</li></ul></section></div><div class="level"><h2>기본 (Standard)</h2><p class="lead">리팩터링과 스테이징 배포는 끝났고, 운영 배포 전에 100만 원 이상 결제의 응답 지연을 받아들일지 정하셔야 합니다.</p><section class="akc-card akc-r"><h3>완료: 결제 모듈 리팩터링, 시험 2건 실패</h3><ul><li>단위 시험 214개 중 212개가 통과했습니다.</li><li>실패한 2건은 환율 API 모의 객체가 2025년 형식이라 생긴 것이고, 코드 결함은 아닙니다.</li><li><strong>다음:</strong> 모의 객체만 고치면 됩니다.</li></ul></section><section class="akc-card akc-r"><h3>완료: 스테이징 배포, 고액 결제 지연</h3><ul><li>오늘 14시에 배포했습니다.</li><li>100만 원 미만 결제는 변화가 없습니다.</li><li><strong>위험:</strong> 주문 금액 100만 원 이상 결제는 새 한도 검사 때문에 평균 응답 시간이 1.8초에서 4.2초로 늘었습니다.</li></ul></section><section class="akc-card akc-r"><h3>막힘: 운영 배포, 지연 결정 대기</h3><ul><li>18시 이후 배포 금지 규칙이 있고 지금은 16시라 2시간 남았습니다.</li><li><strong>위험:</strong> 지금 배포하면 100만 원 이상 결제의 4.2초 지연이 운영에도 그대로 들어갑니다.</li><li><strong>다음:</strong> 18시 전에 지연을 받아들일지 정해 주시면 바로 배포하겠습니다.</li></ul></section><section class="akc-card akc-g0"><h3>남음: 문서 갱신, 약 30분</h3><ul><li>운영 배포와 따로 진행할 수 있습니다.</li></ul></section></div><div class="level"><h2>자세히 (Detailed)</h2><p class="lead">리팩터링과 스테이징 배포는 끝났고, 운영 배포 전에 100만 원 이상 결제의 응답 지연을 받아들일지 정하셔야 합니다.</p><section class="akc-card akc-r"><h3>완료: 결제 모듈 리팩터링, 시험 2건 실패</h3><ul><li>단위 시험 214개 중 212개가 통과했습니다.</li><li>실패한 2건은 환율 API 모의 객체가 2025년 형식의 응답을 돌려줘서 생긴 것이고, 코드 결함은 아닙니다.</li><li><strong>다음:</strong> 모의 객체를 지금 형식으로 고친 뒤 시험을 다시 돌려 214개 통과를 확인하겠습니다.</li></ul></section><section class="akc-card akc-r"><h3>완료: 스테이징 배포, 고액 결제 지연</h3><ul><li>오늘 14시에 스테이징 배포를 마쳤습니다.</li><li>100만 원 미만 결제는 응답 시간에 변화가 없습니다.</li><li>작업 기록에는 지연의 원인이 새로 넣은 한도 검사라고 적혀 있습니다.</li><li><strong>위험:</strong> 주문 금액 100만 원 이상 결제는 평균 응답 시간이 1.8초에서 4.2초로 늘었습니다.</li></ul></section><section class="akc-card akc-r"><h3>막힘: 운영 배포, 지연 결정 대기</h3><ul><li>18시 이후 배포 금지 규칙이 있고 지금은 16시라 2시간 남았습니다.</li><li>오늘 배포하지 못하면 다음 배포 가능 시각까지 미뤄집니다.</li><li><strong>위험:</strong> 지금 배포하면 100만 원 이상 결제의 4.2초 지연이 운영에도 그대로 들어갑니다.</li><li><strong>다음:</strong> 18시 전에 지연을 받아들일지 정해 주시면 바로 배포하고, 배포 뒤 고액 결제 응답 시간을 다시 재겠습니다.</li></ul></section><section class="akc-card akc-g0"><h3>남음: 문서 갱신, 약 30분</h3><ul><li>운영 배포와 따로 진행할 수 있습니다.</li><li>배포 결정이 나면 그 결과까지 넣어 고치겠습니다.</li></ul></section></div></div>
+</body>
+</html>

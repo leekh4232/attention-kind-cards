@@ -1,13 +1,13 @@
-# 실행 예시 2판 최종: 간단한 답변
+# 실행 예시 2판 중간: 간단한 답변
 
-이 파일은 2판 최종 스타일(21~23번 추가 규칙 포함)로 `claude -p`를 실제로 실행해 받은 출력을 고치지 않고 옮긴 기록이다. 이 상황의 3번째이자 마지막 실행이다.
+이 파일은 2판 중간 스타일(커밋 `1af8f38`, 머리줄이 `→ **…**` 꼴이던 때)로 `claude -p`를 실제로 실행해 받은 출력을 고치지 않고 옮긴 기록이다. 이 상황의 3번째이자 마지막 실행이다.
 
 ## 실행 조건
 
 - 날짜: 2026-12-15
 - Claude Code 2.1.347, `claude -p --tools ""`(도구 없이 실행)
 - 저장소 밖 임시 폴더의 `.claude/output-styles/`에 스타일을 두고 `.claude/settings.json`에 `"outputStyle": "Attention-kind-cards"`를 지정함
-- 스타일 파일: 이 파일과 같은 커밋(2판)의 `output-styles/attention-kind-cards.md`
+- 스타일 파일: 커밋 `1af8f38`의 `output-styles/attention-kind-cards.md`. 그 뒤 H3 제목, 목록 상세도, HTML 요청 원칙을 넣었으므로 지금 스타일과 다르다
 - 주인의 사용자 지침(`~/.claude/CLAUDE.md`)이 함께 적용된 상태임
 - 답변 속 기술 사실은 검증하지 않았음
 
