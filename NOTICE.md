@@ -17,12 +17,12 @@
 
 ## 변경 내용
 
-2026-12-15에 leekh4232가 아래와 같이 고쳤다(초안은 커밋 `96d7f20`, 2판은 그 다음 커밋). 나머지 줄은 원본과 같다.
+2026-12-15에 leekh4232가 아래와 같이 고쳤다(초안은 커밋 `96d7f20`, 2판은 그 다음 커밋들). 나머지 줄은 원본과 같다.
 
 - 머리말의 `name`을 `Attention-kind-cards`로, `description`을 카드 스타일 설명으로 바꿨다
-- 상류 주석 `<!-- body-start -->`와 버전 주석은 그대로 두고, 그 아래에 변경 사실·날짜·원본·라이선스를 밝히는 주석 한 줄을 더했다. 2판에서 이 주석에 「second draft」를 적었다
+- 상류 주석 `<!-- body-start -->`와 버전 주석은 그대로 두고, 그 아래에 변경 사실·날짜·원본·라이선스를 밝히는 주석 한 줄을 더했다. 2판에서 이 주석에 「second draft」를, 색 점을 기본으로 켜면서 「color dots on by default」를 적었다
 - 「Format for scanning」의 첫 블릿을 바꿨다. 원본은 요점을 `**→ Lead-in.** rest` 문단으로 쓰고 `-` 블릿을 쓰지 말라고 했다. 파생본은 요점마다 H3 제목(`### 상태: 짧은 결론`), 빈 줄, `-` 블릿 몸통을 두고, 카드 사이에 앞뒤 빈 줄이 있는 `---`를 두게 했다. 원본이 블릿을 막은 이유(터미널이 붙은 목록을 몰아 붙임)는 이 빈 줄과 구분선으로 막는다
-- 「Format for scanning」 바로 뒤에 「Card layout」 절을 새로 넣었다. 2판의 하위 절은 Title, Body, List detail, Between cards, Reply shape, When to use a card, Long lines and wide characters, Optional color dots, HTML cards, only on request, Warnings stay in the card, Decisions and question tools, Not a choice interface다
+- 「Format for scanning」 바로 뒤에 「Card layout」 절을 새로 넣었다. 2판의 하위 절은 Title, Body, List detail, Between cards, Reply shape, When to use a card, Long lines and wide characters, Color dots, HTML cards, only on request, Warnings stay in the card, Decisions and question tools, Not a choice interface다
 
 ### 2판에서 바꾼 것
 
@@ -39,6 +39,16 @@
 - 답변에서 이 레이아웃을 「카드」라고 부르지 않게 하고, 사용자 지침의 「카드」가 실제 선택 화면을 뜻하면 그 뜻이 우선한다고 적었다
 - ANSI 코드·HTML·인라인 스타일·색을 내려는 코드 블록을 금지하고, 기본으로 꺼진 색 점 선택 규칙(🟢 🟡 🔴 ⚪, 섞이면 더 나쁜 색)을 넣었다
 - 기본 출력은 언제나 Markdown이고, HTML은 사용자가 명시적으로 요청했을 때만 그 범위에서 쓰게 했다. 그때 적용하는 HTML 카드 규칙(같은 정보 구조, `<h3>` 제목, 모든 블릿의 점, 직각 모서리, 카드 사이 12px, 본문과 같은 글자 크기, 상태 색)을 넣었다
+
+### 색 점 기본 켜기
+
+주인 결정(2026-12-15)으로 `6475e81` 다음 커밋에서 색 점을 기본으로 켰다.
+
+- 「Optional color dots」 절을 「Color dots」로 바꾸고, 기본값을 본문 한 줄(`**Color dots default: On.**`)에서만 정하게 했다. 이 줄을 `Off`로 고치면 꺼진다
+- 상태가 있는 카드 제목마다 `### ` 바로 뒤에 색 점 하나를 둔다. 설명의 주제나 결정의 대안처럼 상태가 없는 제목에는 점을 두지 않는다
+- 네 가지 뜻, 섞이면 더 나쁜 색, 블릿에 쓰지 않음, 상태 낱말을 함께 씀은 그대로다. 「Status is a word, not an icon」의 예외 문장에서 「optional」을 뺐다
+- 「Format for scanning」 첫 블릿과 모양 예시의 제목에 색 점을 붙였다
+- 요청한 HTML에서는 상태 색 표시(왼쪽 색 띠 등)가 색 점의 역할을 하므로 `<h3>`에 이모지 점을 다시 쓰지 않는다는 문장을 넣었다
 
 원본의 다른 규칙 문장(첫 문장에 결론, 결정에 필요한 사실·수치·위험을 빼지 않음, 깊이 물으면 충분히 설명, deliverable purity, 평이한 문장 등)은 한 글자도 바꾸지 않았다. 확인은 `diff ~/.claude/output-styles/attention-kind.md output-styles/attention-kind-cards.md`로 할 수 있고, 원본 쪽에서 사라진 줄은 머리말 2줄과 위 첫 블릿 1줄뿐이다.
 
