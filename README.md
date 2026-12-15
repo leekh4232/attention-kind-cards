@@ -1,6 +1,6 @@
 # Attention-kind-cards
 
-이 저장소는 Claude Code 출력 스타일 「Attention-kind」(attention-span v0.14)에 Markdown 카드 모양을 더한 파생 스타일의 2판 초안이다. 카드 제목은 H3(`### `)이고, 기본 출력은 언제나 Markdown이며, HTML은 사용자가 명시적으로 요청했을 때만 쓴다. 검토하는 사람은 「화면 예시」, 「설계 원칙」, 「권장 예시」를 읽고, 「목록 상세도」, 「색 점」, 「다른 모양」에서 바꿀 것이 있는지 정하면 된다. 써 보려면 「설치와 선택」의 프로젝트 단위 방법부터 따르면 된다.
+이 저장소는 Claude Code 출력 스타일 「Attention-kind」(attention-span v0.14)에 Markdown 카드 모양을 더한 파생 스타일이다. 2026-12-15에 주인이 커밋 `18ede07`의 스타일을 확정했고, 같은 날 주인의 컴퓨터에서 Claude와 Codex의 전역 기본값으로 지정했다(「설치와 선택」 참고). 카드 제목은 H3(`### `)이고, 기본 출력은 언제나 Markdown이며, HTML은 사용자가 명시적으로 요청했을 때만 쓴다. 처음 읽는 사람은 「화면 예시」, 「설계 원칙」, 「권장 예시」부터 읽으면 된다. 써 보려면 「설치와 선택」의 프로젝트 단위 방법부터 따르면 된다.
 
 - 스타일 파일: `output-styles/attention-kind-cards.md`
 - 요청했을 때의 HTML 예시: `examples/html/status-cards.html`
@@ -436,9 +436,15 @@ Orca 채팅 화면 문서(`orca-chat-visuals` 스킬)에 따르면 HTML에 넘�
 
 `outputStyle` 값은 스타일 이름의 대소문자까지 맞춰야 한다. `/output-style` 명령은 대소문자를 가리지 않는다. 프로젝트 설정은 사용자 설정(`~/.claude/settings.json`)의 `outputStyle`보다 우선한다.
 
-### 사용자 설정에 설치
+### 사용자 설정에 설치(전역)
 
-모든 프로젝트에서 쓰려면 파일을 `~/.claude/output-styles/`에 두고, `~/.claude/settings.json`의 `outputStyle`을 `Attention-kind-cards`로 바꾼다. 지금 쓰는 `Attention-kind`와 이름이 달라 두 파일을 함께 두어도 겹치지 않는다. 지금 단계에서는 사용자 설정에 설치하지 않았다.
+모든 프로젝트에서 쓰려면 파일을 `~/.claude/output-styles/`에 두고, `~/.claude/settings.json`의 `outputStyle`을 `Attention-kind-cards`로 바꾼다. `Attention-kind`와 이름이 달라 두 파일을 함께 두어도 겹치지 않는다. 주인의 컴퓨터에는 2026-12-15에 이렇게 설치했다.
+
+- Claude Code: `~/.claude/output-styles/attention-kind-cards.md`를 두고 `~/.claude/settings.json`의 `outputStyle`을 바꿨다. Orca 앱은 Claude를 자기 프로필 폴더(`CLAUDE_CONFIG_DIR`)로 띄우므로, 그 프로필의 `settings.json`에서도 같은 값을 바꿨다. 프로필의 `output-styles`는 `~/.claude/output-styles`를 가리키는 링크라 파일은 따로 두지 않았다
+- 여러 컴퓨터: 주인의 공유 설정 저장소가 `outputStyle` 값을 나눠 주고, 동기화 스크립트가 이 저장소의 로컬 사본(`~/workspace/attention-kind-cards`)이나 `gh api`로 스타일 파일을 설치한다. 둘 다 안 되고 파일도 없으면 실패로 알린다. 이 저장소가 비공개라 raw 주소로는 받을 수 없기 때문이다
+- Codex: Codex에는 출력 스타일 기능이 없다(공식 설정 문서 기준, `personality`는 더 이상 스타일을 고르지 않는다). 그래서 전역 지침 `~/.codex/AGENTS.md`에 이 스타일의 핵심 규칙을 한국어로 요약한 「출력 스타일」 절을 넣고, 원문으로 `~/.claude/output-styles/attention-kind-cards.md`를 가리켰다
+
+되돌리려면 `outputStyle`을 `Attention-kind`로 되돌리고, Codex 지침에서 그 절을 지우면 된다.
 
 ### 알아 둘 점
 
