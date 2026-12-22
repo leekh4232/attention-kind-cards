@@ -69,6 +69,15 @@
 - 「Decisions and question tools」 첫 블릿에서 「사용자 지침이 그 도구를 요구할 때」 조건을 빼고 새 절을 가리키게 했다. 「Reply shape」의 「카드」 낱말 규칙은 이 스타일의 「choice card」와 사용자 지침에서 실제 선택 화면을 뜻하는 「카드」가 그 화면을 가리킨다고 고쳤다. 레이아웃을 「카드」라고 부르지 않는 규칙과 「Not a choice interface」는 그대로다
 - 파일 맨 위 변경 주석에 날짜 2026-12-16과 「choice cards for every confirmation」을 더했다
 
+### 문서의 명사구 종결
+
+2026-12-22, 주인 요청으로 `a6c9e8b` 다음 커밋에서 문서의 절 제목과 목록을 명사구로 끝내는 규칙을 넣었다.
+
+- 「Files you write」의 둘째 블릿 뒤에 「End every heading and list item with a noun phrase」 블릿 하나를 더했다. 원본의 줄은 지우거나 고치지 않았다
+- 수치·조건·경고·부정 표현을 빼지 않고, 까닭과 결론은 본문 문장으로 쓰게 했다
+- 「Card layout」의 블릿 규칙과 모양 예시도 짧은 명사구로 바꿨다
+- 파일 맨 위 변경 주석에 날짜와 「noun-phrase headings and lists in files」, 「noun-phrase card bullets」를 더했다
+
 원본의 다른 규칙 문장(첫 문장에 결론, 결정에 필요한 사실·수치·위험을 빼지 않음, 깊이 물으면 충분히 설명, deliverable purity, 평이한 문장 등)은 한 글자도 바꾸지 않았다. 확인은 `diff ~/.claude/output-styles/attention-kind.md output-styles/attention-kind-cards.md`로 할 수 있고, 원본 쪽에서 사라진 줄은 머리말 2줄과 위 첫 블릿 1줄뿐이다.
 
 ## 이 저장소의 라이선스
