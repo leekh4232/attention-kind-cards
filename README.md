@@ -468,7 +468,7 @@ Orca 채팅 화면 문서(`orca-chat-visuals` 스킬)에 따르면 HTML에 넘�
 모든 프로젝트에서 쓰려면 파일을 `~/.claude/output-styles/`에 두고, `~/.claude/settings.json`의 `outputStyle`을 `Attention-kind-cards`로 바꾼다. `Attention-kind`와 이름이 달라 두 파일을 함께 두어도 겹치지 않는다. 주인의 컴퓨터에는 2026-12-15에 이렇게 설치했다.
 
 - Claude Code: `~/.claude/output-styles/attention-kind-cards.md`를 두고 `~/.claude/settings.json`의 `outputStyle`을 바꿨다. Orca 앱은 Claude를 자기 프로필 폴더(`CLAUDE_CONFIG_DIR`)로 띄우므로, 그 프로필의 `settings.json`에서도 같은 값을 바꿨다. 프로필의 `output-styles`는 `~/.claude/output-styles`를 가리키는 링크라 파일은 따로 두지 않았다
-- 여러 컴퓨터: 주인의 공유 설정 저장소가 `outputStyle` 값을 나눠 주고, 동기화 스크립트가 이 저장소의 로컬 사본(`~/workspace/attention-kind-cards`)이나 `gh api`로 스타일 파일을 설치한다. 둘 다 안 되고 파일도 없으면 실패로 알린다. 이 저장소가 비공개라 raw 주소로는 받을 수 없기 때문이다
+- 여러 컴퓨터: 주인의 공유 설정 저장소로 `outputStyle` 값 배포, 동기화 스크립트로 스타일 파일 설치. 이 저장소의 로컬 사본(`~/orca/repos/attention-kind-cards`)을 먼저 쓰고 사본이 없으면 `gh api`로 내려받기, 둘 다 안 되고 설치된 파일도 없으면 실패 알림
 - Codex: Codex에는 출력 스타일 기능이 없다(공식 설정 문서 기준, `personality`는 더 이상 스타일을 고르지 않는다). 그래서 전역 지침 `~/.codex/AGENTS.md`에 이 스타일의 핵심 규칙을 한국어로 요약한 「출력 스타일」 절을 넣고, 원문으로 `~/.claude/output-styles/attention-kind-cards.md`를 가리켰다
 
 되돌리려면 `outputStyle`을 `Attention-kind`로 되돌리고, Codex 지침에서 그 절을 지우면 된다.
