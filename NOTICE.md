@@ -17,7 +17,7 @@
 
 ## 변경 내용
 
-2026-12-15에 leekh4232가 아래와 같이 고쳤다(초안은 커밋 `96d7f20`, 2판은 그 다음 커밋들). 나머지 줄은 원본과 같다.
+2026-12-15에 leekh4232가 아래와 같이 고쳤다(초안은 커밋 `96d7f20`, 2판은 그 다음 커밋들). 2026-12-22의 「본문 축약」 전까지는 나머지 줄이 원본과 같았다.
 
 - 머리말의 `name`을 `Attention-kind-cards`로, `description`을 카드 스타일 설명으로 바꿨다
 - 상류 주석 `<!-- body-start -->`와 버전 주석은 그대로 두고, 그 아래에 변경 사실·날짜·원본·라이선스를 밝히는 주석 한 줄을 더했다. 2판에서 이 주석에 「second draft」를, 색 점을 기본으로 켜면서 「color dots on by default」를 적었다
@@ -78,7 +78,17 @@
 - 「Card layout」의 블릿 규칙과 모양 예시도 짧은 명사구로 바꿨다
 - 파일 맨 위 변경 주석에 날짜와 「noun-phrase headings and lists in files」, 「noun-phrase card bullets」를 더했다
 
-원본의 다른 규칙 문장(첫 문장에 결론, 결정에 필요한 사실·수치·위험을 빼지 않음, 깊이 물으면 충분히 설명, deliverable purity, 평이한 문장 등)은 한 글자도 바꾸지 않았다. 확인은 `diff ~/.claude/output-styles/attention-kind.md output-styles/attention-kind-cards.md`로 할 수 있고, 원본 쪽에서 사라진 줄은 머리말 2줄과 위 첫 블릿 1줄뿐이다.
+### 본문 축약
+
+2026-12-22, 주인 요청으로 `c8c50f7` 다음 커밋에서 스타일 파일을 뜻은 그대로 두고 29,534바이트에서 14,414바이트로 줄였다. 원본에서 가져온 문장도 줄여 썼으므로, 이제 원본과 글자 그대로 같지 않다.
+
+- 되풀이 문장 통합: 경고 보존, 수치 보존, 첫 줄 결론, 질문 방식, 블릿 모양
+- 설명과 예시 축소: 규칙마다 붙은 까닭, 같은 뜻의 예문, 도입부의 비유
+- 절 통합: 「Warnings stay in the card」는 「Body」로, 「Reply shape」는 「Between cards and reply shape」로, 「Decisions and question tools」는 「Choice cards for every confirmation」으로, 「Long lines and wide characters」와 「Not a choice interface」는 「What cards are made of」로 이동
+- HTML 카드 절 축소: 요청했을 때만 쓰는 조건과 모양 수치만 유지
+- 파일 맨 위 변경 주석 축소: 원본·작성자·라이선스·변경 날짜 유지, 자세한 목록은 이 파일로 일원화
+
+축약 전 파일은 원본의 줄 가운데 머리말 2줄과 「Format for scanning」 첫 블릿 1줄만 바꾼 상태였다. 그 대조는 `c8c50f7`의 파일을 원본과 `diff`로 비교하면 볼 수 있다.
 
 ## 이 저장소의 라이선스
 
